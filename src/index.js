@@ -1,13 +1,21 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import './index.css';
-import App from './App';
+// import App from './App';
 import reportWebVitals from './reportWebVitals';
+import { configureStore } from '@reduxjs/toolkit';
+import { Provider } from "react-redux"
+// Para esta siguiente importacion no es una buena practica, es solo para ver como interactua el reducer con el componente App
+// import App, { reducer } from "./02-con-react"
+import App, { reducer } from "./App"
+
+const store = configureStore({ reducer: reducer })
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <App />
+    <Provider store={store}>
+      <App />
+    </Provider>
   </React.StrictMode>
 );
 
